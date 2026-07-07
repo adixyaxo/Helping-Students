@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Get Your Projects Done | Aditya</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="bg-[#0f0f0f] text-[#f2f2f2] font-['Inter'] antialiased selection:bg-[#f2f2f2] selection:text-[#0f0f0f] overflow-x-hidden">
+
+  <!-- Custom Cursor -->
+  <div class="cursor-dot hidden md:block"></div>
+  <div class="cursor-outline hidden md:block"></div>
+
+  <!-- Sticky Mute Button -->
+  <button id="mute-toggle" class="fixed bottom-[3vh] left-[3vw] z-50 text-white p-3 rounded-full mix-blend-difference cursor-hover flex items-center justify-center transition-transform hover:scale-110">
+    <i class="ri-volume-up-line text-3xl" id="mute-icon"></i>
+  </button>
+
+  <!-- Liquid Menu Overlay -->
+  <div class="menu-overlay">
+    <svg class="menu-svg" viewBox="0 0 100 100" preserveAspectRatio="none">
+      <path class="menu-path" d="M 0 0 L 100 0 L 100 0 Q 50 0 0 0 Z" fill="#0f0f0f"></path>
+    </svg>
+    <div class="menu-content flex flex-col md:flex-row justify-center md:justify-around items-center md:items-start h-full w-full opacity-0 text-[#f2f2f2] relative z-10 px-[10vw] py-[20vh] overflow-y-auto gap-12 md:gap-0">
+      <div class="flex flex-col space-y-6 text-center md:text-left">
+        <h3 class="text-sm tracking-widest text-[#a0a0a0] uppercase font-['Space_Mono'] mb-2">Work</h3>
+        <ul class="text-[6vw] md:text-[3.5vw] font-primary uppercase space-y-2">
+          <li class="menu-link-wrapper overflow-hidden"><a href="https://github.com/adixyaxo" target="_blank" class="menu-link block translate-y-[100%] hover:text-white transition-colors cursor-hover">GitHub</a></li>
+          <li class="menu-link-wrapper overflow-hidden"><a href="https://aditya-dagar.vercel.app/" target="_blank" class="menu-link block translate-y-[100%] hover:text-white transition-colors cursor-hover">Portfolio</a></li>
+          <li class="menu-link-wrapper overflow-hidden"><a href="https://www.aency.in/home" target="_blank" class="menu-link block translate-y-[100%] hover:text-white transition-colors cursor-hover">Aency</a></li>
+        </ul>
+      </div>
+
+      <div class="flex flex-col space-y-6 text-center md:text-left">
+        <h3 class="text-sm tracking-widest text-[#a0a0a0] uppercase font-['Space_Mono'] mb-2">Socials</h3>
+        <ul class="text-[6vw] md:text-[3.5vw] font-primary uppercase space-y-2">
+          <li class="menu-link-wrapper overflow-hidden"><a href="https://www.linkedin.com/in/adixyaxoo/" target="_blank" class="menu-link block translate-y-[100%] hover:text-white transition-colors cursor-hover">LinkedIn</a></li>
+          <li class="menu-link-wrapper overflow-hidden"><a href="https://www.instagram.com/adixyaxo" target="_blank" class="menu-link block translate-y-[100%] hover:text-white transition-colors cursor-hover">Instagram</a></li>
+          <li class="menu-link-wrapper overflow-hidden"><a href="https://x.com/adixyaxo" target="_blank" class="menu-link block translate-y-[100%] hover:text-white transition-colors cursor-hover">X / Twitter</a></li>
+          <li class="menu-link-wrapper overflow-hidden"><a href="https://open.spotify.com/user/317vvmrous3nsx7lwnqrf5mawwpm" target="_blank" class="menu-link block translate-y-[100%] hover:text-white transition-colors cursor-hover">Spotify</a></li>
+          <li class="menu-link-wrapper overflow-hidden"><a href="https://bsky.app/profile/adixyaxo.bsky.social" target="_blank" class="menu-link block translate-y-[100%] hover:text-white transition-colors cursor-hover">Bluesky</a></li>
+        </ul>
+      </div>
+
+      <div class="flex flex-col space-y-6 text-center md:text-left">
+        <h3 class="text-sm tracking-widest text-[#a0a0a0] uppercase font-['Space_Mono'] mb-2">Blogs</h3>
+        <ul class="text-[6vw] md:text-[3.5vw] font-primary uppercase space-y-2">
+          <li class="menu-link-wrapper overflow-hidden"><a href="https://medium.com/@adixyaxo" target="_blank" class="menu-link block translate-y-[100%] hover:text-white transition-colors cursor-hover">Medium</a></li>
+          <li class="menu-link-wrapper overflow-hidden"><a href="https://hashnode.com/@adixyaxo" target="_blank" class="menu-link block translate-y-[100%] hover:text-white transition-colors cursor-hover">Hashnode</a></li>
+          <li class="menu-link-wrapper overflow-hidden"><a href="https://dev.to/adixyaxo" target="_blank" class="menu-link block translate-y-[100%] hover:text-white transition-colors cursor-hover">Dev.to</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div id="smooth-wrapper">
+    <div id="smooth-content">
+
+      <!-- Navigation -->
+      <nav class="fixed top-0 w-full flex items-center justify-between py-[3vh] px-[5vw] z-50 mix-blend-difference text-white">
+        <h1 id="nav-logo" class="font-primary text-3xl font-bold tracking-tighter uppercase cursor-hover transition-transform duration-300">ADITYA</h1>
+        <i id="menu-btn" class="ri-menu-line text-2xl cursor-hover transition-transform duration-300"></i>
+      </nav>
+
+      <!-- Hero Section -->
+      <section id="hero" class="relative h-screen w-full flex flex-col justify-center items-center px-[5vw] bg-[#f2f2f2] text-[#0f0f0f] rounded-b-[40px] overflow-hidden">
+
+        <div class="relative z-10 w-full flex flex-col items-center">
+          <h1 id="hero-heading" class="font-primary text-[10vw] leading-[0.9] text-center tracking-tighter inline-block transition-transform duration-300">
+            Designer
+            <span class="inline-flex items-center mx-[1vw] align-middle">
+              <video id="first-video" autoplay loop playsinline class="h-[7vw] w-[14vw] rounded-full object-cover">
+                <source src="assets/art.mp4" type="video/mp4" />
+              </video>
+            </span>
+            <br>
+            & Developer
+            <span class="inline-flex items-center mx-[1vw] align-middle">
+              <video autoplay muted loop playsinline class="h-[7vw] w-[7vw] rounded-full object-cover">
+                <source src="assets/dev.mp4" type="video/mp4" />
+              </video>
+            </span>
+          </h1>
+          <p class="mt-[4.5vh] text-[2.5vw] font-['Space_Mono'] text-center opacity-80 uppercase tracking-widest max-w-4xl">
+            Helping Students with University Projects
+          </p>
+
+          <button class="magnetic-btn mt-[9vh] group relative inline-flex items-center justify-center px-8 py-4 bg-[#0f0f0f] text-[#f2f2f2] rounded-full overflow-hidden cursor-hover">
+            <span class="relative z-10 font-medium text-lg uppercase tracking-wider group-hover:text-[#0f0f0f] transition-colors duration-300">Get Started</span>
+            <div class="absolute inset-0 bg-[#f2f2f2] scale-y-0 origin-bottom group-hover:scale-y-100 transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)]"></div>
+          </button>
+        </div>
+      </section>
+
+      <!-- Section 1: Every Day You Delay... -->
+      <section class="section-dark py-[18vh] px-[5vw] min-h-screen flex flex-col justify-center">
+        <div class="max-w-6xl mx-auto">
+          <h2 class="font-primary text-[6vw] leading-[1] mb-[9vh] reveal-text split-text-anim">Every Day You Delay, Your Project Gets Harder</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-14 text-xl md:text-2xl leading-relaxed text-[#a0a0a0] font-light">
+            <p class="fade-up">Students often underestimate the sheer complexity of academic software projects. What starts as a simple, brilliant idea quickly morphs into weeks of grueling debugging, frustrating database connection issues, UI design struggles, and overwhelming deployment problems.</p>
+            <p class="fade-up">As the deadline looms, the pressure mounts. You're not just writing code anymore; you're battling documentation requirements and presentation anxiety. Every day you wait to start or seek help, the mountain of work grows steeper, and the margin for error shrinks to zero.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Reputation -->
+      <section class="section-light bg-[#f2f2f2] text-[#0f0f0f] py-[18vh] px-[5vw] min-h-screen flex items-center rounded-[40px] relative z-10">
+
+        <div class="max-w-6xl mx-auto text-center">
+          <h2 class="font-primary text-[5vw] leading-[1] mb-[6.5vh] split-text-anim">Your Project Isn't Just Marks.<br>It's Your Reputation.</h2>
+          <p class="text-2xl md:text-4xl leading-tight font-medium max-w-4xl mx-auto text-center highlight-text">
+            Professors judge more than just your output. They evaluate effort, code quality, innovation, comprehensive documentation, presentation skills, and professionalism. A weak, slapped-together project can severely lower your grades and shatter your confidence. Conversely, a polished, robust project creates lasting opportunities and sets you apart from the crowd.
+          </p>
+        </div>
+      </section>
+
+      <!-- Section 3: Waiting Too Long -->
+      <section class="section-dark py-[24vh] px-[5vw]">
+        <div class="max-w-7xl mx-auto">
+          <div class="flex flex-col md:flex-row justify-between items-start">
+            <div class="md:w-1/3 sticky top-[20vh] mb-14 md:mb-0">
+              <h2 class="font-primary text-[4.5vw] leading-[1] split-text-anim">What Happens When Students Wait Too Long</h2>
+            </div>
+            <div class="md:w-1/2 space-y-14 md:space-y-28">
+              <div class="card-hover tilt-card stagger-card-anim p-8 border-l-2 border-[#333] hover:border-white transition-colors duration-300 flex flex-col gap-6">
+                <img src="assets/1.jpg" class="w-full h-[50vh] rounded-[20px] object-cover grayscale opacity-70" alt="Unfinished">
+                <div>
+                  <h3 class="text-4xl mb-4 font-primary">Unfinished Modules</h3>
+                  <p class="text-xl text-[#a0a0a0]">Core features left completely broken or missing right before the submission day.</p>
+                </div>
+              </div>
+              <div class="card-hover tilt-card stagger-card-anim p-8 border-l-2 border-[#333] hover:border-white transition-colors duration-300 flex flex-col gap-6">
+                <img src="assets/2.jpg" class="w-full h-[50vh] rounded-[20px] object-cover grayscale opacity-70" alt="Copied">
+                <div>
+                  <h3 class="text-4xl mb-4 font-primary">Copied GitHub Code</h3>
+                  <p class="text-xl text-[#a0a0a0]">Frantically trying to stitch together random, incompatible repositories that you can't actually explain to your professor.</p>
+                </div>
+              </div>
+              <div class="card-hover tilt-card stagger-card-anim p-8 border-l-2 border-[#333] hover:border-white transition-colors duration-300 flex flex-col gap-6">
+                <img src="assets/3.jpg" class="w-full h-[50vh] rounded-[20px] object-cover grayscale opacity-70" alt="Sleepless">
+                <div>
+                  <h3 class="text-4xl mb-4 font-primary">Sleepless Nights</h3>
+                  <p class="text-xl text-[#a0a0a0]">Trading your health and sanity for last-minute bugs that cause absolute panic before submission.</p>
+                </div>
+              </div>
+              <div class="card-hover tilt-card stagger-card-anim p-8 border-l-2 border-[#333] hover:border-white transition-colors duration-300 flex flex-col gap-6">
+                <img src="assets/4.jpg" class="w-full h-[50vh] rounded-[20px] object-cover grayscale opacity-70" alt="Viva">
+                <div>
+                  <h3 class="text-4xl mb-4 font-primary">Poor Viva Performance</h3>
+                  <p class="text-xl text-[#a0a0a0]">Walking into your final evaluation exhausted, anxious, and unable to confidently defend your own work.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4: Cost You Your Semester -->
+      <section class="section-light bg-[#e2e2e2] text-[#0f0f0f] py-[18vh] px-[5vw] rounded-[40px] relative z-10">
+
+
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center gap-14">
+          <div class="md:w-1/2">
+            <div class="aspect-square bg-[#0f0f0f] rounded-full flex justify-center items-center overflow-hidden scale-image-container">
+              <img src="assets/6.jpg" alt="Students working" class="w-full h-full object-cover opacity-60 mix-blend-luminosity scale-image">
+            </div>
+          </div>
+          <div class="md:w-1/2">
+            <h2 class="font-primary text-[4vw] leading-[1] mb-[4.5vh] reveal-text split-text-anim">Don't Let One Project Cost You Your Semester</h2>
+            <div class="text-xl leading-relaxed space-y-6">
+              <p class="scrub-text-anim">One poorly executed academic project has a ripple effect. It directly impacts your internal marks, practical evaluations, professor feedback, and your overall academic confidence.</p>
+              <p class="scrub-text-anim">It's not worth the risk. By seeking professional guidance early, you take control of your academic trajectory before technical problems become completely overwhelming and insurmountable.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 5: Walk Into Viva -->
+      <section class="section-dark py-[30vh] px-[5vw] text-center min-h-screen flex flex-col justify-center items-center">
+        <h2 class="font-primary text-[7vw] leading-[0.9] max-w-5xl mx-auto mb-[6.5vh] split-text-anim">Imagine Walking Into Your Viva With Confidence</h2>
+        <p class="text-2xl md:text-3xl text-[#a0a0a0] font-light max-w-4xl mx-auto scrub-text-anim">
+          Picture the relief of having a polished, beautiful user interface, flawlessly working features, meticulously clean documentation, and brilliantly organized code. Imagine standing before your panel, absolutely confident and ready to explain every detail of your project.
+        </p>
+      </section>
+
+      <!-- Section 6: How I Can Help -->
+      <section class="section-light bg-[#f2f2f2] text-[#0f0f0f] py-[18vh] px-[5vw] rounded-[40px] relative z-10">
+
+        <div class="max-w-6xl mx-auto">
+          <div class="flex flex-col md:flex-row gap-14">
+            <div class="md:w-1/2">
+              <h2 class="font-primary text-[5vw] leading-[1] mb-[4.5vh] reveal-text">How I Can Help</h2>
+              <div class="h-[1px] w-full bg-black mb-8 opacity-20"></div>
+              <p class="text-xl leading-relaxed fade-up">
+                Hi, I'm <strong class="font-semibold">Aditya Dagar</strong>, a second-year Software Engineering student dedicated to helping university students complete their projects professionally and seamlessly.
+              </p>
+            </div>
+            <div class="md:w-1/2 grid grid-cols-2 gap-5 text-lg font-['Space_Mono']">
+              <div class="help-item p-6 border border-black/10 rounded-2xl hover:bg-black hover:text-white transition-colors duration-300 cursor-hover">Web Development</div>
+              <div class="help-item p-6 border border-black/10 rounded-2xl hover:bg-black hover:text-white transition-colors duration-300 cursor-hover">Desktop Apps</div>
+              <div class="help-item p-6 border border-black/10 rounded-2xl hover:bg-black hover:text-white transition-colors duration-300 cursor-hover">Databases & APIs</div>
+              <div class="help-item p-6 border border-black/10 rounded-2xl hover:bg-black hover:text-white transition-colors duration-300 cursor-hover">Debugging</div>
+              <div class="help-item p-6 border border-black/10 rounded-2xl hover:bg-black hover:text-white transition-colors duration-300 cursor-hover">Documentation</div>
+              <div class="help-item p-6 border border-black/10 rounded-2xl hover:bg-black hover:text-white transition-colors duration-300 cursor-hover">Presentations</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 7 & 8: Affordable Help & Why Choose Me -->
+      <section class="section-dark py-[18vh] px-[5vw] overflow-hidden">
+        <h2 class="font-primary text-[5vw] leading-[1] text-center mb-[12vh] reveal-text split-text-anim">Affordable Help Designed for Students</h2>
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-7 mb-[24vh]">
+          <div class="bg-[#1a1a1a] p-10 rounded-[30px] card-hover tilt-card stagger-card-anim">
+            <i class="ri-money-dollar-circle-line text-4xl mb-6 block"></i>
+            <h3 class="text-2xl font-primary mb-5">Transparent Pricing</h3>
+            <p class="text-[#a0a0a0]">Quality professional help doesn't need to break the bank. Clear, upfront costs tailored for student budgets.</p>
+          </div>
+          <div class="bg-[#1a1a1a] p-10 rounded-[30px] card-hover tilt-card stagger-card-anim">
+            <i class="ri-time-line text-4xl mb-6 block"></i>
+            <h3 class="text-2xl font-primary mb-5">Timely Delivery</h3>
+            <p class="text-[#a0a0a0]">Deadlines matter. I ensure your project is completed well in advance, giving you time to review and understand it.</p>
+          </div>
+          <div class="bg-[#1a1a1a] p-10 rounded-[30px] card-hover tilt-card stagger-card-anim">
+            <i class="ri-chat-check-line text-4xl mb-6 block"></i>
+            <h3 class="text-2xl font-primary mb-5">Regular Updates</h3>
+            <p class="text-[#a0a0a0]">Professional, consistent communication so you're never left in the dark about your project's progress.</p>
+          </div>
+        </div>
+
+        <h2 class="font-primary text-[4vw] leading-[1] mb-[6.5vh] reveal-text split-text-anim">Why Students Choose Me</h2>
+        <div class="marquee-container flex overflow-hidden whitespace-nowrap py-10 border-y border-white/20">
+          <div class="marquee-content inline-block text-4xl md:text-6xl font-primary uppercase px-4 text-transparent stroke-text">
+            Clean Code • Modern Tech • Reliability • Attention to Detail • Academic Success • Professionalism •
+          </div>
+          <div class="marquee-content inline-block text-4xl md:text-6xl font-primary uppercase px-4 text-transparent stroke-text">
+            Clean Code • Modern Tech • Reliability • Attention to Detail • Academic Success • Professionalism •
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 9: CTA -->
+      <section class="section-light bg-[#f2f2f2] text-[#0f0f0f] py-[24vh] px-[5vw] text-center rounded-t-[40px] relative z-10">
+  
+        <div class="max-w-5xl mx-auto">
+          <h2 class="font-primary text-[6vw] leading-[0.9] mb-[6.5vh] reveal-text">The Best Time to Start Was Yesterday.<br>The Next Best Time Is Today.</h2>
+          <p class="text-2xl font-light mb-[9vh] max-w-3xl mx-auto fade-up">
+            Don't wait until the final week when options become limited and pressure peaks. Early planning means superior quality, significantly less stress, and undeniable confidence.
+          </p>
+          <button class="magnetic-btn group relative inline-flex items-center justify-center px-12 py-6 bg-[#0f0f0f] text-[#f2f2f2] rounded-full overflow-hidden text-2xl font-primary cursor-hover fade-up">
+            <span class="relative z-10 group-hover:text-[#0f0f0f] transition-colors duration-300">Let's Build It Together</span>
+            <div class="absolute inset-0 bg-[#f2f2f2] border border-[#0f0f0f] scale-y-0 origin-bottom group-hover:scale-y-100 transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] rounded-full"></div>
+          </button>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/@studio-freight/lenis@1.0.33/dist/lenis.min.js"></script>
+  <script src="script.js"></script>
+
+</body>
+</html>
