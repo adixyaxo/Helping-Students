@@ -21,6 +21,22 @@
 
 <body class="bg-[#0f0f0f] text-[#f2f2f2] font-['Inter'] antialiased selection:bg-[#f2f2f2] selection:text-[#0f0f0f] overflow-x-hidden">
 
+  <div id="audio-popup" class="audio-popup hidden">
+    <div class="audio-popup__content">
+      <div class="audio-popup__icon">
+        <i class="ri-volume-up-line"></i>
+      </div>
+      <div class="audio-popup__text">
+        <p class="audio-popup__title">Enable audio for an immersive experience</p>
+        <p class="audio-popup__subtitle">Unmute the visuals and enjoy the full atmosphere.</p>
+      </div>
+      <button id="audio-enable-btn" class="audio-popup__button">Enable Audio</button>
+      <button id="audio-dismiss-btn" class="audio-popup__close" aria-label="Dismiss popup">
+        <i class="ri-close-line"></i>
+      </button>
+    </div>
+  </div>
+
   <!-- Custom Cursor -->
   <div class="cursor-dot hidden md:block"></div>
   <div class="cursor-outline hidden md:block"></div>
@@ -83,7 +99,7 @@
           <h1 id="hero-heading" class="font-primary text-[10vw] leading-[0.9] text-center tracking-tighter inline-block transition-transform duration-300">
             Designer
             <span class="inline-flex items-center mx-[1vw] align-middle">
-              <video id="first-video" autoplay loop playsinline class="h-[7vw] w-[14vw] rounded-full object-cover">
+              <video id="first-video" autoplay loop playsinline muted class="h-[7vw] w-[14vw] rounded-full object-cover">
                 <source src="assets/art.mp4" type="video/mp4" />
               </video>
             </span>
@@ -255,7 +271,7 @@
 
       <!-- Section 9: CTA -->
       <section class="section-light bg-[#f2f2f2] text-[#0f0f0f] py-[24vh] px-[5vw] text-center rounded-t-[40px] relative z-10">
-  
+
         <div class="max-w-5xl mx-auto">
           <h2 class="font-primary text-[6vw] leading-[0.9] mb-[6.5vh] reveal-text">The Best Time to Start Was Yesterday.<br>The Next Best Time Is Today.</h2>
           <p class="text-2xl font-light mb-[9vh] max-w-3xl mx-auto fade-up">

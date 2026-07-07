@@ -68,7 +68,7 @@ hoverElements.forEach(el => {
       cursorDot.style.opacity = '0';
     }
   });
-  
+
   el.addEventListener('mouseleave', () => {
     if(cursorOutline && cursorDot) {
       cursorOutline.style.width = '40px';
@@ -95,7 +95,7 @@ magneticBtns.forEach(btn => {
       duration: 1,
       ease: 'power3.out',
     });
-    
+
     // Move text inside a bit more
     const text = btn.querySelector('span');
     if(text) {
@@ -115,7 +115,7 @@ magneticBtns.forEach(btn => {
       duration: 1,
       ease: 'elastic.out(1, 0.3)'
     });
-    
+
     const text = btn.querySelector('span');
     if(text) {
         gsap.to(text, {
@@ -174,7 +174,7 @@ if (highlightPara) {
   });
 
   const spans = highlightPara.querySelectorAll('span');
-  
+
   gsap.to(spans, {
     scrollTrigger: {
       trigger: highlightPara,
@@ -208,23 +208,53 @@ if (scaleContainer && scaleImage) {
 // Optional: to smoothly transition body bg based on section-light/section-dark
 // but relying on sections having specific bg colors is cleaner.
 
-// 6. Mute Toggle Logic
+// 6. Audio Popup & Mute Toggle Logic
 const muteToggle = document.getElementById('mute-toggle');
 const muteIcon = document.getElementById('mute-icon');
 const firstVideo = document.getElementById('first-video');
+const audioPopup = document.getElementById('audio-popup');
+const audioEnableBtn = document.getElementById('audio-enable-btn');
+const audioDismissBtn = document.getElementById('audio-dismiss-btn');
+const videos = document.querySelectorAll('video');
 
-if (muteToggle && firstVideo) {
+const setAudioEnabled = (enabled) => {
+  firstVideo && (firstVideo.muted = !enabled);
+  firstVideo && (firstVideo.volume = enabled ? 1 : 0);
+
+  if (muteIcon) {
+    muteIcon.classList.toggle('ri-volume-up-line', enabled);
+    muteIcon.classList.toggle('ri-volume-mute-line', !enabled);
+  }
+};
+
+if (muteToggle) {
   muteToggle.addEventListener('click', () => {
-    if (firstVideo.muted) {
-      firstVideo.muted = false;
-      muteIcon.classList.remove('ri-volume-mute-line');
-      muteIcon.classList.add('ri-volume-up-line');
-    } else {
-      firstVideo.muted = true;
-      muteIcon.classList.remove('ri-volume-up-line');
-      muteIcon.classList.add('ri-volume-mute-line');
-    }
+    const isMuted = firstVideo ? firstVideo.muted : true;
+    setAudioEnabled(isMuted);
   });
+}
+
+if (audioPopup && audioEnableBtn) {
+  setTimeout(() => {
+    audioPopup.classList.remove('hidden');
+  }, 700);
+
+  audioEnableBtn.addEventListener('click', () => {
+    setAudioEnabled(true);
+    audioPopup.classList.add('hidden');
+  });
+
+  if (audioDismissBtn) {
+    audioDismissBtn.addEventListener('click', () => {
+      audioPopup.classList.add('hidden');
+    });
+  }
+
+  setTimeout(() => {
+    if (!audioPopup.classList.contains('hidden')) {
+      audioPopup.classList.add('hidden');
+    }
+  }, 6000);
 }
 
 // 7. Liquid Menu Animation
@@ -252,12 +282,12 @@ if (menuBtn && menuOverlay && menuPath) {
     if (!isMenuOpen) {
       isMenuOpen = true;
       menuOverlay.classList.add('active');
-      
+
       menuBtn.classList.remove('ri-menu-line');
       menuBtn.classList.add('ri-close-line');
 
       const tl = gsap.timeline({ onComplete: () => isMenuAnimating = false });
-      
+
       tl.set(menuPath, { attr: { d: pathStart } })
         .to(menuPath, {
           duration: 0.8,
@@ -282,12 +312,12 @@ if (menuBtn && menuOverlay && menuPath) {
     } else {
       isMenuOpen = false;
       menuOverlay.classList.remove('active');
-      
+
       menuBtn.classList.remove('ri-close-line');
       menuBtn.classList.add('ri-menu-line');
 
       const tl = gsap.timeline({ onComplete: () => isMenuAnimating = false });
-      
+
       tl.to(menuLinks, {
           y: '100%',
           duration: 0.4,
@@ -351,11 +381,11 @@ tiltCards.forEach(card => {
     const rect = card.getBoundingClientRect();
     const x = e.clientX - rect.left;
     const y = e.clientY - rect.top;
-    
+
     card.style.setProperty('--mouse-x', `${x}px`);
     card.style.setProperty('--mouse-y', `${y}px`);
 
-    const rotateY = ((x / rect.width) - 0.5) * 15; 
+    const rotateY = ((x / rect.width) - 0.5) * 15;
     const rotateX = ((y / rect.height) - 0.5) * -15;
 
     gsap.to(card, {
@@ -391,7 +421,7 @@ if (helpItems.length > 0) {
     stagger: 0.1,
     ease: 'power3.out'
   });
-  
+
   helpItems.forEach(item => {
     item.addEventListener('mouseenter', () => {
       gsap.to(item, { scale: 1.05, duration: 0.3, ease: 'power2.out' });
@@ -473,7 +503,7 @@ scrubTexts.forEach(el => {
     span.style.opacity = 0.2;
     el.appendChild(span);
   });
-  
+
   const spans = el.querySelectorAll('span');
   gsap.to(spans, {
     scrollTrigger: {

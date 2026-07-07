@@ -49,6 +49,101 @@ html.lenis {
   pointer-events: none;
 }
 
+/* Audio Popup */
+.audio-popup {
+  position: fixed;
+  top: 1.2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 60;
+  width: min(92vw, 640px);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.audio-popup.hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-50%) translateY(-10px);
+}
+
+.audio-popup__content {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.95rem 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  background: rgba(15, 15, 15, 0.74);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+}
+
+.audio-popup__icon {
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(255,255,255,0.22), rgba(255,255,255,0.08));
+  color: #fff;
+  font-size: 1.1rem;
+}
+
+.audio-popup__text {
+  flex: 1;
+}
+
+.audio-popup__title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  margin-bottom: 0.12rem;
+}
+
+.audio-popup__subtitle {
+  font-size: 0.8rem;
+  color: rgba(242, 242, 242, 0.72);
+}
+
+.audio-popup__button,
+.audio-popup__close {
+  border: none;
+  cursor: pointer;
+}
+
+.audio-popup__button {
+  padding: 0.65rem 0.95rem;
+  border-radius: 999px;
+  background: #f2f2f2;
+  color: #0f0f0f;
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.audio-popup__button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px rgba(255,255,255,0.18);
+}
+
+.audio-popup__close {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 999px;
+  background: transparent;
+  color: rgba(242, 242, 242, 0.7);
+  font-size: 1rem;
+}
+
+.audio-popup__close:hover {
+  background: rgba(255,255,255,0.08);
+  color: #fff;
+}
+
 /* Custom Cursor */
 body {
   cursor: none; /* Hide default cursor */
