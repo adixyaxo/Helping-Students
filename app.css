@@ -17,6 +17,8 @@
     --container-7xl: 80rem;
     --text-sm: 0.875rem;
     --text-sm--line-height: calc(1.25 / 0.875);
+    --text-base: 1rem;
+    --text-base--line-height: calc(1.5 / 1);
     --text-lg: 1.125rem;
     --text-lg--line-height: calc(1.75 / 1.125);
     --text-xl: 1.25rem;
@@ -236,17 +238,17 @@
   .mx-auto {
     margin-inline: auto;
   }
-  .mt-\[4\.5vh\] {
-    margin-top: 4.5vh;
+  .mt-\[1\.75vh\] {
+    margin-top: 1.75vh;
   }
   .mt-\[6vh\] {
     margin-top: 6vh;
   }
-  .mt-\[9vh\] {
-    margin-top: 9vh;
-  }
   .mb-2 {
     margin-bottom: calc(var(--spacing) * 2);
+  }
+  .mb-3 {
+    margin-bottom: calc(var(--spacing) * 3);
   }
   .mb-4 {
     margin-bottom: calc(var(--spacing) * 4);
@@ -263,14 +265,29 @@
   .mb-14 {
     margin-bottom: calc(var(--spacing) * 14);
   }
+  .mb-\[3\.5vh\] {
+    margin-bottom: 3.5vh;
+  }
+  .mb-\[3vh\] {
+    margin-bottom: 3vh;
+  }
   .mb-\[4\.5vh\] {
     margin-bottom: 4.5vh;
+  }
+  .mb-\[4vh\] {
+    margin-bottom: 4vh;
   }
   .mb-\[6\.5vh\] {
     margin-bottom: 6.5vh;
   }
+  .mb-\[6vh\] {
+    margin-bottom: 6vh;
+  }
   .mb-\[9vh\] {
     margin-bottom: 9vh;
+  }
+  .mb-\[10vh\] {
+    margin-bottom: 10vh;
   }
   .mb-\[12vh\] {
     margin-bottom: 12vh;
@@ -308,8 +325,8 @@
   .h-\[1px\] {
     height: 1px;
   }
-  .h-\[7vw\] {
-    height: 7vw;
+  .h-\[10vw\] {
+    height: 10vw;
   }
   .h-\[50vh\] {
     height: 50vh;
@@ -323,11 +340,11 @@
   .min-h-screen {
     min-height: 100vh;
   }
-  .w-\[7vw\] {
-    width: 7vw;
+  .w-\[10vw\] {
+    width: 10vw;
   }
-  .w-\[14vw\] {
-    width: 14vw;
+  .w-\[20vw\] {
+    width: 20vw;
   }
   .w-\[90vw\] {
     width: 90vw;
@@ -394,6 +411,9 @@
   .justify-center {
     justify-content: center;
   }
+  .gap-3 {
+    gap: calc(var(--spacing) * 3);
+  }
   .gap-5 {
     gap: calc(var(--spacing) * 5);
   }
@@ -444,6 +464,9 @@
   }
   .rounded-\[20px\] {
     border-radius: 20px;
+  }
+  .rounded-\[24px\] {
+    border-radius: 24px;
   }
   .rounded-\[30px\] {
     border-radius: 30px;
@@ -561,6 +584,9 @@
   .py-\[3vh\] {
     padding-block: 3vh;
   }
+  .py-\[12vh\] {
+    padding-block: 12vh;
+  }
   .py-\[18vh\] {
     padding-block: 18vh;
   }
@@ -597,6 +623,10 @@
     font-size: var(--text-4xl);
     line-height: var(--tw-leading, var(--text-4xl--line-height));
   }
+  .text-base {
+    font-size: var(--text-base);
+    line-height: var(--tw-leading, var(--text-base--line-height));
+  }
   .text-lg {
     font-size: var(--text-lg);
     line-height: var(--tw-leading, var(--text-lg--line-height));
@@ -609,8 +639,23 @@
     font-size: var(--text-xl);
     line-height: var(--tw-leading, var(--text-xl--line-height));
   }
+  .text-\[0\.7rem\] {
+    font-size: 0.7rem;
+  }
+  .text-\[0\.8rem\] {
+    font-size: 0.8rem;
+  }
+  .text-\[0\.9rem\] {
+    font-size: 0.9rem;
+  }
+  .text-\[0\.55rem\] {
+    font-size: 0.55rem;
+  }
   .text-\[1\.125rem\] {
     font-size: 1.125rem;
+  }
+  .text-\[4\.4vw\] {
+    font-size: 4.4vw;
   }
   .text-\[4\.5vw\] {
     font-size: 4.5vw;
@@ -618,8 +663,14 @@
   .text-\[4vw\] {
     font-size: 4vw;
   }
+  .text-\[5\.5vw\] {
+    font-size: 5.5vw;
+  }
   .text-\[5vw\] {
     font-size: 5vw;
+  }
+  .text-\[6\.6vw\] {
+    font-size: 6.6vw;
   }
   .text-\[6vw\] {
     font-size: 6vw;
@@ -627,11 +678,8 @@
   .text-\[7vw\] {
     font-size: 7vw;
   }
-  .text-\[10vw\] {
-    font-size: 10vw;
-  }
-  .text-\[12vw\] {
-    font-size: 12vw;
+  .text-\[15vw\] {
+    font-size: 15vw;
   }
   .leading-\[0\.8\] {
     --tw-leading: 0.8;
@@ -839,6 +887,21 @@
       margin-top: 9vh;
     }
   }
+  .sm\:h-\[7vw\] {
+    @media (width >= 40rem) {
+      height: 7vw;
+    }
+  }
+  .sm\:w-\[7vw\] {
+    @media (width >= 40rem) {
+      width: 7vw;
+    }
+  }
+  .sm\:w-\[14vw\] {
+    @media (width >= 40rem) {
+      width: 14vw;
+    }
+  }
   .sm\:w-\[80vw\] {
     @media (width >= 40rem) {
       width: 80vw;
@@ -876,9 +939,44 @@
       line-height: 0.9;
     }
   }
+  .md\:mt-\[4\.5vh\] {
+    @media (width >= 48rem) {
+      margin-top: 4.5vh;
+    }
+  }
   .md\:mb-0 {
     @media (width >= 48rem) {
       margin-bottom: 0;
+    }
+  }
+  .md\:mb-5 {
+    @media (width >= 48rem) {
+      margin-bottom: calc(var(--spacing) * 5);
+    }
+  }
+  .md\:mb-6 {
+    @media (width >= 48rem) {
+      margin-bottom: calc(var(--spacing) * 6);
+    }
+  }
+  .md\:mb-\[6\.5vh\] {
+    @media (width >= 48rem) {
+      margin-bottom: 6.5vh;
+    }
+  }
+  .md\:mb-\[9vh\] {
+    @media (width >= 48rem) {
+      margin-bottom: 9vh;
+    }
+  }
+  .md\:mb-\[12vh\] {
+    @media (width >= 48rem) {
+      margin-bottom: 12vh;
+    }
+  }
+  .md\:mb-\[24vh\] {
+    @media (width >= 48rem) {
+      margin-bottom: 24vh;
     }
   }
   .md\:block {
@@ -926,6 +1024,11 @@
       gap: 0;
     }
   }
+  .md\:gap-5 {
+    @media (width >= 48rem) {
+      gap: calc(var(--spacing) * 5);
+    }
+  }
   .md\:space-y-28 {
     @media (width >= 48rem) {
       :where(& > :not(:last-child)) {
@@ -933,6 +1036,41 @@
         margin-block-start: calc(calc(var(--spacing) * 28) * var(--tw-space-y-reverse));
         margin-block-end: calc(calc(var(--spacing) * 28) * calc(1 - var(--tw-space-y-reverse)));
       }
+    }
+  }
+  .md\:rounded-\[30px\] {
+    @media (width >= 48rem) {
+      border-radius: 30px;
+    }
+  }
+  .md\:p-6 {
+    @media (width >= 48rem) {
+      padding: calc(var(--spacing) * 6);
+    }
+  }
+  .md\:p-10 {
+    @media (width >= 48rem) {
+      padding: calc(var(--spacing) * 10);
+    }
+  }
+  .md\:px-12 {
+    @media (width >= 48rem) {
+      padding-inline: calc(var(--spacing) * 12);
+    }
+  }
+  .md\:py-6 {
+    @media (width >= 48rem) {
+      padding-block: calc(var(--spacing) * 6);
+    }
+  }
+  .md\:py-10 {
+    @media (width >= 48rem) {
+      padding-block: calc(var(--spacing) * 10);
+    }
+  }
+  .md\:py-\[24vh\] {
+    @media (width >= 48rem) {
+      padding-block: 24vh;
     }
   }
   .md\:text-left {
@@ -964,6 +1102,18 @@
       line-height: var(--tw-leading, var(--text-6xl--line-height));
     }
   }
+  .md\:text-base {
+    @media (width >= 48rem) {
+      font-size: var(--text-base);
+      line-height: var(--tw-leading, var(--text-base--line-height));
+    }
+  }
+  .md\:text-lg {
+    @media (width >= 48rem) {
+      font-size: var(--text-lg);
+      line-height: var(--tw-leading, var(--text-lg--line-height));
+    }
+  }
   .md\:text-\[2\.5vw\] {
     @media (width >= 48rem) {
       font-size: 2.5vw;
@@ -972,6 +1122,12 @@
   .md\:text-\[3\.5vw\] {
     @media (width >= 48rem) {
       font-size: 3.5vw;
+    }
+  }
+  .lg\:text-6xl {
+    @media (width >= 64rem) {
+      font-size: var(--text-6xl);
+      line-height: var(--tw-leading, var(--text-6xl--line-height));
     }
   }
 }
@@ -1184,6 +1340,74 @@ html.lenis {
   .audio-popup__close:hover {
     background: rgba(255, 255, 255, 0.08);
     color: #fff;
+  }
+}
+@media (max-width: 1024px) {
+  section.section-dark, section.section-light {
+    padding-top: 12vh;
+    padding-bottom: 12vh;
+    padding-left: 6vw;
+    padding-right: 6vw;
+  }
+  section.section-dark h2.font-primary, section.section-light h2.font-primary {
+    font-size: clamp(2.1rem, 5.8vw, 3.4rem);
+    line-height: 0.95;
+    margin-bottom: 4vh;
+  }
+  section.section-dark p, section.section-light p, section.section-dark .text-xl, section.section-light .text-xl, section.section-dark .text-2xl, section.section-light .text-2xl {
+    font-size: clamp(0.95rem, 2.2vw, 1.2rem);
+    line-height: 1.6;
+  }
+  section.section-dark .tilt-card, section.section-light .tilt-card {
+    padding: 1.25rem;
+    gap: 1rem;
+  }
+  section.section-dark .tilt-card img, section.section-light .tilt-card img {
+    height: min(32vh, 240px);
+  }
+  .marquee-container {
+    padding-top: 1.5rem;
+    padding-bottom: 1.5rem;
+  }
+  .marquee-content {
+    font-size: clamp(1.4rem, 4vw, 2.1rem);
+  }
+}
+@media (max-width: 768px) {
+  section.section-dark, section.section-light {
+    padding-top: 10vh;
+    padding-bottom: 10vh;
+    padding-left: 5vw;
+    padding-right: 5vw;
+    border-radius: 24px;
+  }
+  section.section-dark h2.font-primary, section.section-light h2.font-primary {
+    font-size: clamp(1.7rem, 7.5vw, 2.5rem);
+    line-height: 0.95;
+    margin-bottom: 3vh;
+  }
+  section.section-dark p, section.section-light p {
+    font-size: 0.95rem;
+    line-height: 1.65;
+  }
+  section.section-dark .text-xl, section.section-light .text-xl, section.section-dark .text-2xl, section.section-light .text-2xl {
+    font-size: 0.95rem !important;
+  }
+  section.section-dark .text-4xl, section.section-light .text-4xl {
+    font-size: 1.25rem !important;
+  }
+  section.section-dark .tilt-card, section.section-light .tilt-card {
+    padding: 1rem;
+  }
+  section.section-dark .tilt-card img, section.section-light .tilt-card img {
+    height: 220px;
+  }
+  .marquee-container {
+    padding-top: 1.2rem;
+    padding-bottom: 1.2rem;
+  }
+  .marquee-content {
+    font-size: clamp(1.15rem, 4.2vw, 1.7rem);
   }
 }
 body {

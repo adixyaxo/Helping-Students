@@ -256,6 +256,108 @@ html.lenis {
 
 }
 
+/* Tablet & Mobile Responsive Overrides */
+@media (max-width: 1024px) {
+  section.section-dark,
+  section.section-light {
+    padding-top: 12vh;
+    padding-bottom: 12vh;
+    padding-left: 6vw;
+    padding-right: 6vw;
+  }
+
+  section.section-dark h2.font-primary,
+  section.section-light h2.font-primary {
+    font-size: clamp(2.1rem, 5.8vw, 3.4rem);
+    line-height: 0.95;
+    margin-bottom: 4vh;
+  }
+
+  section.section-dark p,
+  section.section-light p,
+  section.section-dark .text-xl,
+  section.section-light .text-xl,
+  section.section-dark .text-2xl,
+  section.section-light .text-2xl {
+    font-size: clamp(0.95rem, 2.2vw, 1.2rem);
+    line-height: 1.6;
+  }
+
+  section.section-dark .tilt-card,
+  section.section-light .tilt-card {
+    padding: 1.25rem;
+    gap: 1rem;
+  }
+
+  section.section-dark .tilt-card img,
+  section.section-light .tilt-card img {
+    height: min(32vh, 240px);
+  }
+
+  .marquee-container {
+    padding-top: 1.5rem;
+    padding-bottom: 1.5rem;
+  }
+
+  .marquee-content {
+    font-size: clamp(1.4rem, 4vw, 2.1rem);
+  }
+}
+
+@media (max-width: 768px) {
+  section.section-dark,
+  section.section-light {
+    padding-top: 10vh;
+    padding-bottom: 10vh;
+    padding-left: 5vw;
+    padding-right: 5vw;
+    border-radius: 24px;
+  }
+
+  section.section-dark h2.font-primary,
+  section.section-light h2.font-primary {
+    font-size: clamp(1.7rem, 7.5vw, 2.5rem);
+    line-height: 0.95;
+    margin-bottom: 3vh;
+  }
+
+  section.section-dark p,
+  section.section-light p {
+    font-size: 0.95rem;
+    line-height: 1.65;
+  }
+
+  section.section-dark .text-xl,
+  section.section-light .text-xl,
+  section.section-dark .text-2xl,
+  section.section-light .text-2xl {
+    font-size: 0.95rem !important;
+  }
+
+  section.section-dark .text-4xl,
+  section.section-light .text-4xl {
+    font-size: 1.25rem !important;
+  }
+
+  section.section-dark .tilt-card,
+  section.section-light .tilt-card {
+    padding: 1rem;
+  }
+
+  section.section-dark .tilt-card img,
+  section.section-light .tilt-card img {
+    height: 220px;
+  }
+
+  .marquee-container {
+    padding-top: 1.2rem;
+    padding-bottom: 1.2rem;
+  }
+
+  .marquee-content {
+    font-size: clamp(1.15rem, 4.2vw, 1.7rem);
+  }
+}
 
 /* Custom Cursor */
 body {
