@@ -312,6 +312,7 @@ html.lenis {
     padding-left: 5vw;
     padding-right: 5vw;
     border-radius: 24px;
+    overflow: hidden;
   }
 
   section.section-dark h2.font-primary,
@@ -362,7 +363,41 @@ html.lenis {
 /* Custom Cursor */
 body {
   cursor: none;
-  /* Hide default cursor */
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+html {
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+@supports (height: 100svh) {
+  :root {
+    --app-height: 100svh;
+  }
+}
+
+@media (max-width: 768px) {
+  .site-nav {
+    padding-left: max(5vw, env(safe-area-inset-left));
+    padding-right: max(5vw, env(safe-area-inset-right));
+  }
+
+  .mute-safe {
+    left: max(3vw, env(safe-area-inset-left));
+    bottom: calc(3vh + env(safe-area-inset-bottom));
+  }
+
+  .hero-heading {
+    max-width: min(100%, 24rem);
+  }
+
+  .sticky-safe {
+    position: relative;
+    z-index: 1;
+  }
 }
 
 .cursor-dot,
