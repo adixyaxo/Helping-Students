@@ -62,11 +62,11 @@ html.lenis {
 
   .audio-popup {
     position: fixed;
-    top: 1.2rem;
+    top: 0.8rem;
     left: 50%;
     transform: translateX(-50%);
     z-index: 60;
-    width: min(70vw, 70vw);
+    width: min(64vw, 64vw);
     transition: opacity 0.35s ease, transform 0.35s ease;
   }
 
@@ -79,8 +79,9 @@ html.lenis {
   .audio-popup__content {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
-    padding: 0.6rem 0.75rem;
+    gap: 0.3rem;
+    padding: 0.35rem 0.5rem;
+    min-height: 2.6rem;
     border: 1px solid rgba(255, 255, 255, 0.16);
     border-radius: 999px;
     background: rgba(15, 15, 15, 0.74);
@@ -91,25 +92,25 @@ html.lenis {
   .audio-popup__icon {
     display: grid;
     place-items: center;
-    width: 2.6rem;
-    height: 2.6rem;
+    width: 2rem;
+    height: 2rem;
     border-radius: 999px;
     background: linear-gradient(135deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.08));
     color: #fff;
-    font-size: 1.1rem;
+    font-size: 0.9rem;
   }
 
   .audio-popup__text {
     display: flex;
     flex-direction: column;
-    gap: 0.25rem;
+    gap: 0.15rem;
   }
 
   .audio-popup__title {
-    font-size: 0.75rem;
+    font-size: 0.58rem;
     font-weight: 400;
     letter-spacing: 0.02em;
-    margin-bottom: 0.12rem;
+    margin-bottom: 0.05rem;
   }
 
   .audio-popup__subtitle {
@@ -123,11 +124,11 @@ html.lenis {
   }
 
   .audio-popup__button {
-    padding: 0.65rem 0.95rem;
+    padding: 0.4rem 0.6rem;
     border-radius: 999px;
     background: #f2f2f2;
     color: #0f0f0f;
-    font-size: 0.6rem;
+    font-size: 0.42rem;
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.08em;
@@ -142,12 +143,12 @@ html.lenis {
   .audio-popup__close {
     display: grid;
     place-items: center;
-    width: 2rem;
-    height: 2rem;
+    width: 1.6rem;
+    height: 1.6rem;
     border-radius: 999px;
     background: transparent;
     color: rgba(242, 242, 242, 0.7);
-    font-size: 1rem;
+    font-size: 0.85rem;
   }
 
   .audio-popup__close:hover {
